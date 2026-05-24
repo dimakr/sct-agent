@@ -1,0 +1,35 @@
+version: "2"
+run:
+  timeout: 5m
+linters:
+  default: none
+  enable:
+    - errcheck
+    - govet
+    - ineffassign
+    - staticcheck
+    - unused
+    - revive
+    - gosec
+  settings:
+    revive:
+      rules:
+        # TODO: re-enable once exported APIs have godoc comments
+        # (separate documentation-pass PR).
+        - name: exported
+          disabled: true
+        - name: package-comments
+          disabled: true
+  exclusions:
+    rules:
+      - path: _test\.go
+        linters:
+          - gosec
+          - errcheck
+      # standard idiom: defer resp.Body.Close() — error not actionable
+      - source: 'defer .*\.Close\(\)'
+        linters:
+          - errcheck
+formatters:
+  enable:
+    - gofmt
